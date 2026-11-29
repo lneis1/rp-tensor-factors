@@ -66,6 +66,19 @@ def rp_pca(Xv: np.ndarray, K: int, gamma: float = 10.0) -> np.ndarray:
     return top_eig(rp_matrix(Xv, gamma), K)
 
 
+def rp_pca_svd(Xv: np.ndarray, K: int, gamma: float = 10.0) -> np.ndarray:
+    """Same subspaces as `rp_pca`, via a thin SVD (much faster when N > T).
+
+    M_gamma = Z'Z with Z = (I + (sqrt(1 + gamma) - 1) 11'/T) X / sqrt(T), for gamma >= -1.
+    """
+    if gamma < -1:
+        raise ValueError("gamma must be >= -1")
+    T = len(Xv)
+    Z = Xv + (np.sqrt(1 + gamma) - 1) * Xv.mean(0)
+    _, _, Vt = np.linalg.svd(Z / np.sqrt(T), full_matrices=False)
+    return Vt[:K].T
+
+
 # ----------------------------------------------------------------------------
 # CP / Kronecker estimator with RP weighting (ISO-type alternating updates)
 # ----------------------------------------------------------------------------

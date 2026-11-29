@@ -5,11 +5,13 @@ Status legend: [ ] todo · [~] in progress · [x] done. GATE = go/no-go checkpoi
 ## Phase 0: Novelty + Monte Carlo v0 [x]
 See `experiments/00_sim_v0/README.md`, `docs/literature.md`.
 
-## Phase 1: Problem detection on real data (1–2 wk) GATE [ ]
-- [ ] Loader: OSAP decile portfolios → `data/processed/osap_deciles.parquet`, tensor (T, 10, C), C ≈ 37–50 (mirror Lettau–Pelger's list)
-- [ ] Replicate Lettau–Pelger: RP-PCA vs PCA on flattened 10C, γ ∈ {−1, 0, 10, 20}; target OOS SR ≈ 0.45 vs 0.17
-- [ ] **Decisive:** K = 5 residuals → $\hat C=\frac1{TC}\sum_t \hat E_t\hat E_t^\top$; report correlation structure, $\lambda_{\max}/\bar\lambda$
-- [ ] Is the 10 × C mean matrix approximately low-rank?
+## Phase 1: Problem detection on real data (1–2 wk) GATE [~]
+- [x] Loader: OSAP VW deciles → `data/processed/osap_deciles.npz`, tensor (636, 10, 106), all full-coverage signals
+- [ ] Choose the C ≈ 37–50 subset (mirror Lettau–Pelger's list)
+- [x] Risk-free rate → excess returns (`rptensor.data.french.load_rf`; the .npz stays raw)
+- [~] Replicate Lettau–Pelger (exp 01: qualitative on 106 signals; 0.36 vs 0.16): RP-PCA vs PCA on flattened 10C, γ ∈ {−1, 0, 10, 20}; target OOS SR ≈ 0.45 vs 0.17
+- [x] **Decisive** (exp 01): K = 5 residuals → $\hat C=\frac1{TC}\sum_t \hat E_t\hat E_t^\top$; report correlation structure, $\lambda_{\max}/\bar\lambda$
+- [x] Is the 10 × C mean matrix approximately low-rank? (exp 01: consistent with rank 1–2 after decile demeaning)
 - GATE: ρ small → proceed · ρ large → whitening = contribution #1 · mean not low-rank → drop tensor-APT angle
 
 ## Phase 2: Formulation (1 wk) [ ]
