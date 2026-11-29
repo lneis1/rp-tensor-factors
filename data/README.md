@@ -11,3 +11,9 @@ and build tensors reproducibly.
 | India deciles (optional) | LSEG Workspace/Datastream (Worldscope) or CMIE Prowess dx | IIT KGP library / VGSoM | (T, 10, C) |
 
 Cite: Chen & Zimmermann (2022, CFR); Jensen, Kelly & Pedersen (2023, JF); Fama–French data library.
+
+## Build
+
+`python -m rptensor.data.osap` writes `processed/osap_deciles.npz`: `returns` (636, 10, 106) raw
+monthly returns in decimals (not excess), `n_stocks` (same shape), `dates`, `signals`, `release`,
+`excess_returns`. Subtract `rptensor.data.french.load_rf(dates)` for excess returns. The 106 signals are all those with full coverage; the C ≈ 37–50 subset is not yet chosen.
